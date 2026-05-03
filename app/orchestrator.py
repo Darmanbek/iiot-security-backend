@@ -75,6 +75,9 @@ class SecurityOrchestrator:
             actions_taken=actions,
         )
         self.events.append(event)
+        # Ротация логов событий
+        if len(self.events) > 500:
+            self.events = self.events[-500:]
         return event
 
     def _execute_action(self, action_name: str, alert: IDSAlert) -> Optional[PlaybookAction]:

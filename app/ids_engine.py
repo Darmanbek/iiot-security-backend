@@ -64,6 +64,9 @@ class HybridIDSEngine:
             alert = check(packet)
             if alert:
                 self.alerts.append(alert)
+                # Ротация: храним только последние 500 алертов
+                if len(self.alerts) > 500:
+                    self.alerts = self.alerts[-500:]
                 return alert
         return None
 

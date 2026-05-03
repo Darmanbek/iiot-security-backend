@@ -210,6 +210,19 @@ async def simulate_attack(config: AttackConfig):
     }
 
 
+# ─── System ───────────────────────────────────────────────────────────────────
+
+@app.post("/api/system/reset")
+async def reset_system():
+    ids.alerts = []
+    orchestrator.events = []
+    orchestrator.telemetry_history = []
+    orchestrator.blocked_ips = set()
+    stats = orchestrator.get_dashboard_stats()
+    await _broadcast({"type": "stats", "data": stats.model_dump(mode="json")})
+    return {"status": "system reset successful"}
+
+
 # ─── Telemetry ────────────────────────────────────────────────────────────────
 
 @app.get("/api/telemetry/latest")
